@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"com\/qa\/featurefile\/GetReqres[1:8]","start":1752686793302,"end":1752686794157,"title":"com\/qa\/featurefile\/GetReqres[1:8] 22:56:33.302-22:56:34.157 Get user details for Valid userId ex1"},{"id":2,"group":1,"content":"com\/qa\/featurefile\/GetReqres[2:23]","start":1752686794172,"end":1752686794637,"title":"com\/qa\/featurefile\/GetReqres[2:23] 22:56:34.172-22:56:34.637 Get user details for Valid userId ex2"},{"id":3,"group":1,"content":"com\/qa\/featurefile\/GetReqres[3:34]","start":1752686794660,"end":1752686794776,"title":"com\/qa\/featurefile\/GetReqres[3:34] 22:56:34.660-22:56:34.776 Get user details for Valid userId ex3"},{"id":4,"group":1,"content":"com\/qa\/featurefile\/PostReqres[1:11]","start":1752686795818,"end":1752686796303,"title":"com\/qa\/featurefile\/PostReqres[1:11] 22:56:35.818-22:56:36.303 Verify Create user with valid Payload ex1"},{"id":5,"group":1,"content":"com\/qa\/featurefile\/PostReqres[2:19]","start":1752686796318,"end":1752686796718,"title":"com\/qa\/featurefile\/PostReqres[2:19] 22:56:36.318-22:56:36.718 Verify Create user with valid Payload ex2"},{"id":6,"group":1,"content":"com\/qa\/featurefile\/PostReqres[3:27]","start":1752686796733,"end":1752686797133,"title":"com\/qa\/featurefile\/PostReqres[3:27] 22:56:36.733-22:56:37.133 Verify Create user with valid Payload ex3"},{"id":7,"group":1,"content":"com\/qa\/featurefile\/PostReqres[4:37]","start":1752686797149,"end":1752686797615,"title":"com\/qa\/featurefile\/PostReqres[4:37] 22:56:37.149-22:56:37.615 Verify Create user with valid Payload ex4"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>
